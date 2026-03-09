@@ -1,0 +1,57 @@
+{
+  "name": "宏观经济简报",
+  "language": "zh",
+  "messages": [
+    {
+      "name": "宏观快报",
+      "watchlist": {
+        "美股指数": ["^GSPC", "^IXIC", "^DJI", "^RUT"],
+        "全球指数": ["^HSI", "^N225", "000300.SS", "^FTSE", "^GDAXI"],
+        "商品": ["GC=F", "CL=F", "SI=F", "HG=F"],
+        "汇率/利率": ["DX-Y.NYB", "^TNX", "^FVX", "EURUSD=X", "CNY=X"]
+      },
+      "rss_feeds": [
+        {"name": "Bloomberg Markets", "url": "https://feeds.bloomberg.com/markets/news.rss"},
+        {"name": "Bloomberg Economy", "url": "https://feeds.bloomberg.com/politics/news.rss"}
+      ],
+      "yahoo_news_tickers": [],
+      "perplexity_query": "Today is {today}. Top 5 macroeconomic news: central bank decisions, economic data releases, geopolitical events affecting markets. Bullet points only.",
+      "two_step_classify": false,
+      "summary_prompt_extra": "板块分为：\n- 全球市场概览\n- 大宗商品与汇率\n- 宏观政策与经济数据\n- 今日重点关注"
+    },
+    {
+      "name": "政策专栏",
+      "watchlist": {},
+      "rss_feeds": [
+        {"name": "Bloomberg Politics", "url": "https://feeds.bloomberg.com/politics/news.rss"}
+      ],
+      "yahoo_news_tickers": [],
+      "classify_categories": ["【央行】","【就业】","【通胀】","【GDP】","【贸易】","【政策】","【地缘】","【行业动态】"],
+      "two_step_classify": true,
+      "summary_prompt_extra": "板块分为：\n- 央行与货币政策\n- 经济数据解读\n- 地缘政治风险\n- 展望与风险提示"
+    }
+  ],
+  "delivery": {
+    "serverchan_key": "",
+    "telegram_enabled": false,
+    "telegram_bot_token": "",
+    "telegram_chat_id": "",
+    "telegram_proxy": "",
+    "email": {
+      "enabled": false,
+      "to": "",
+      "smtp_host": "smtp.gmail.com",
+      "smtp_port": 465,
+      "sender": "",
+      "password": ""
+    }
+  },
+  "api": {
+    "base_url": "https://api.openai.com/v1",
+    "api_key": "",
+    "model": "gpt-4o"
+  },
+  "perplexity_key": "",
+  "apify_token": "",
+  "proxy": ""
+}

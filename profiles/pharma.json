@@ -1,0 +1,69 @@
+{
+  "name": "医药行业简报",
+  "language": "zh",
+  "messages": [
+    {
+      "name": "每日金融快报",
+      "watchlist": {
+        "AI/芯片": ["NVDA", "AMD", "AVGO", "TSM", "ASML", "QCOM"],
+        "中概股": ["BABA", "JD", "PDD", "BIDU", "NIO", "LI"],
+        "大盘指数": ["^GSPC", "^IXIC", "^DJI", "^HSI"]
+      },
+      "rss_feeds": [
+        {"name": "Bloomberg Markets", "url": "https://feeds.bloomberg.com/markets/news.rss"},
+        {"name": "Bloomberg Tech", "url": "https://feeds.bloomberg.com/technology/news.rss"}
+      ],
+      "yahoo_news_tickers": ["NVDA", "BABA"],
+      "perplexity_query": "Today is {today}. Give me the top 5 most important financial market news today, focusing on: 1) biotech/pharma sector 2) AI/semiconductor sector 3) major market movements. Be concise, bullet points only.",
+      "two_step_classify": false,
+      "summary_prompt_extra": "板块分为：\n- 市场概览（大盘指数和主要变动）\n- AI/芯片板块\n- 中概股\n- 今日重点关注（1-3条最重要的事件）"
+    },
+    {
+      "name": "医药专栏",
+      "pharma_coverage_path": "~/.openclaw/workspace-biotech/pharma_coverage.md",
+      "watchlist": {},
+      "rss_feeds": [
+        {"name": "Fierce Biotech", "url": "https://www.fiercebiotech.com/rss/xml"}
+      ],
+      "apify_actors": [
+        {
+          "actor_id": "lukaskrivka~article-extractor-smart",
+          "input": {"startUrls": [{"url": "https://hlth.com/insights/news"}], "useBrowser": true, "maxArticlesPerCrawl": 8},
+          "label": "HLTH Digital Health"
+        },
+        {
+          "actor_id": "constant_quadruped~fda-catalyst-alerts",
+          "input": {},
+          "label": "FDA Catalyst Alerts"
+        }
+      ],
+      "yahoo_news_tickers": ["LLY", "NVS", "ONC", "ISRG"],
+      "classify_categories": ["【并购】","【监管/FDA】","【融资】","【数字医疗】","【临床/研发】","【财报】","【人事】","【合作】","【行业动态】"],
+      "two_step_classify": true,
+      "summary_prompt_extra": "板块分为：\n- CMSI 覆盖股异动（重点标出涨跌幅 >3% 的股票，包含评级和目标价）\n- 医药行业要闻（每条必须有分类前缀）\n- 医药板块展望（1-2句简评）"
+    }
+  ],
+  "delivery": {
+    "serverchan_key": "",
+    "telegram_enabled": true,
+    "telegram_bot_token": "",
+    "telegram_chat_id": "",
+    "telegram_proxy": "",
+    "email": {
+      "enabled": false,
+      "to": "",
+      "smtp_host": "smtp.gmail.com",
+      "smtp_port": 465,
+      "sender": "",
+      "password": ""
+    }
+  },
+  "api": {
+    "base_url": "https://api.openai.com/v1",
+    "api_key": "",
+    "model": "gpt-4o"
+  },
+  "perplexity_key": "",
+  "apify_token": "",
+  "proxy": "http://127.0.0.1:7897"
+}

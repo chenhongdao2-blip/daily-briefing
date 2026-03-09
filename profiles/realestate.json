@@ -1,0 +1,54 @@
+{
+  "name": "房地产行业简报",
+  "language": "zh",
+  "messages": [
+    {
+      "name": "市场快报",
+      "watchlist": {
+        "房地产ETF": ["VNQ", "XLRE", "IYR"],
+        "REITs": ["PLD", "AMT", "EQIX", "SPG", "O", "DLR"],
+        "房企": ["DHI", "LEN", "PHM", "TOL", "KBH"],
+        "大盘参考": ["^GSPC", "^TNX"]
+      },
+      "rss_feeds": [
+        {"name": "Bloomberg Markets", "url": "https://feeds.bloomberg.com/markets/news.rss"}
+      ],
+      "yahoo_news_tickers": ["VNQ", "PLD"],
+      "perplexity_query": "Today is {today}. Top 5 real estate and housing market news: interest rates, housing starts, REITs, commercial real estate. Bullet points only.",
+      "two_step_classify": false,
+      "summary_prompt_extra": "板块分为：\n- 房地产市场概览（ETF和REITs表现）\n- 利率与政策\n- 行业要闻\n- 今日关注"
+    },
+    {
+      "name": "行业专栏",
+      "watchlist": {},
+      "rss_feeds": [],
+      "yahoo_news_tickers": ["AMT", "EQIX", "SPG"],
+      "classify_categories": ["【政策】","【土拍】","【融资】","【房价】","【租赁】","【REITs】","【行业动态】"],
+      "two_step_classify": true,
+      "summary_prompt_extra": "板块分为：\n- 住宅市场动态\n- 商业地产/REITs\n- 政策与利率影响\n- 行业展望"
+    }
+  ],
+  "delivery": {
+    "serverchan_key": "",
+    "telegram_enabled": false,
+    "telegram_bot_token": "",
+    "telegram_chat_id": "",
+    "telegram_proxy": "",
+    "email": {
+      "enabled": false,
+      "to": "",
+      "smtp_host": "smtp.gmail.com",
+      "smtp_port": 465,
+      "sender": "",
+      "password": ""
+    }
+  },
+  "api": {
+    "base_url": "https://api.openai.com/v1",
+    "api_key": "",
+    "model": "gpt-4o"
+  },
+  "perplexity_key": "",
+  "apify_token": "",
+  "proxy": ""
+}

@@ -1,0 +1,43 @@
+{
+  "name": "My Daily Briefing",
+  "language": "en",
+  "messages": [
+    {
+      "name": "Market Brief",
+      "watchlist": {
+        "Indices": ["^GSPC", "^IXIC", "^DJI"],
+        "My Stocks": []
+      },
+      "rss_feeds": [],
+      "apify_actors": [],
+      "yahoo_news_tickers": [],
+      "perplexity_query": "",
+      "classify_categories": [],
+      "two_step_classify": false,
+      "summary_prompt_extra": ""
+    }
+  ],
+  "delivery": {
+    "serverchan_key": "",
+    "telegram_enabled": false,
+    "telegram_bot_token": "",
+    "telegram_chat_id": "",
+    "telegram_proxy": "",
+    "email": {
+      "enabled": false,
+      "to": "",
+      "smtp_host": "smtp.gmail.com",
+      "smtp_port": 465,
+      "sender": "",
+      "password": ""
+    }
+  },
+  "api": {
+    "base_url": "https://api.openai.com/v1",
+    "api_key": "",
+    "model": "gpt-4o"
+  },
+  "perplexity_key": "",
+  "apify_token": "",
+  "proxy": ""
+}
